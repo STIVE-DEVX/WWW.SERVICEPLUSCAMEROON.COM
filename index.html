@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STIVO REBIRTH TECH</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-animation" aria-hidden="true">
+    <div class="line" style="left:10%; animation-delay:0s;"></div>
+    <div class="line" style="left:30%; animation-delay:2s;"></div>
+    <div class="line" style="left:50%; animation-delay:4s;"></div>
+    <div class="line" style="left:70%; animation-delay:1s;"></div>
+    <div class="line" style="left:90%; animation-delay:3s;"></div>
+    <div class="dot" style="top:20%; left:15%; animation-delay:0s;"></div>
+    <div class="dot" style="top:50%; left:45%; animation-delay:1s;"></div>
+    <div class="dot" style="top:70%; left:75%; animation-delay:2s;"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="logo" id="logo">STIVO REBIRTH TECH</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- hamburger menu (top-right) -->
+  <nav class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <button class="menu-close" id="menuClose" aria-label="Fermer le menu">×</button>
+    <a href="#" id="infoLink">Informations</a>
+    <a href="#" id="contactLink">Contact Us</a>
+  </nav>
+
+  <!-- Informations modal (hidden until clicked) -->
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <button class="modal-close" id="infoClose" aria-label="Fermer">×</button>
+      <h2 id="infoTitle">À propos — STIVO REBIRTH TECH</h2>
+      <p>
+        STIVO REBIRTH TECH est une plateforme d’accès rapide aux codes et services
+        mobiles au Cameroun. Nous centralisons les numéros utiles, codes USSD, APN
+        et astuces réseau afin de faciliter la vie des abonnés. Les ressources
+        sont fournies aux visiteurs après qu'ils aient consulté (ou ouvert) nos canaux officiels.
+      </p>
+    </div>
+  </div>
+
+  <!-- Contact modal (hidden until clicked) -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <button class="modal-close" id="contactClose" aria-label="Fermer">×</button>
+      <h2 id="contactTitle">Contact</h2>
+      <p>Pour assistance ou partenariat : <strong>+237 672 667 958</strong></p>
+      <p>Telegram : <a href="https://t.me/STIVODEVX" target="_blank" rel="noopener">@STIVODEVX</a></p>
+    </div>
+  </div>
+
+  <main class="container" id="main">
+    <section class="card modal" aria-labelledby="title">
+      <div class="profile-circle" aria-hidden="true">
+        <div class="initials">ST</div>
+      </div>
+
+      <h1 id="title">STIVO REBIRTH TECH</h1>
+      <p class="subtitle">Plateforme d’accès rapide aux codes et services mobiles au Cameroun 🇨🇲</p>
+
+      <div class="buttons">
+        <a class="action-btn" href="https://whatsapp.com/channel/0029Vb6nKuV8vd1M1iBlWe2l" target="_blank" rel="noopener" data-id="1">📲 WHATSAPP CHANNEL</a>
+        <a class="action-btn" href="https://chat.whatsapp.com/KbqKtlVkNfv8ktkc8QxFYt?mode=wwt" target="_blank" rel="noopener" data-id="2">💬 WHATSAPP GROUP</a>
+        <a class="action-btn" href="https://t.me/teamhackerstivo" target="_blank" rel="noopener" data-id="3">📢 TELEGRAM CHANNEL</a>
+        <a class="action-btn" href="https://t.me/techgiveawaystv" target="_blank" rel="noopener" data-id="4">🎁 GIVEAWAY CHANNEL</a>
+        <a class="action-btn" href="https://t.me/+LvATiymApxJmNjk0" target="_blank" rel="noopener" data-id="5">👥 TELEGRAM GROUP</a>
+        <a class="action-btn" href="https://youtube.com/@techstivo2?si=_lZRdHXLr3OImW-w" target="_blank" rel="noopener" data-id="6">📺 YOUTUBE CHANNEL</a>
+      </div>
+
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-text" id="progressText">0 / 6</div>
+      </div>
+
+      <div class="warning" id="warning" role="status">⚠️ Rejoignez tous les canaux pour accéder aux codes.</div>
+
+      <button id="revealBtn" class="download-btn" disabled>Afficher les numéros & codes</button>
+    </section>
+
+    <!-- Hidden codes section (revealed after action) -->
+    <section id="codesSection" class="card codes" aria-hidden="true" hidden>
+      <h2>📱 TÉLÉPHONIE MOBILE : NUMÉROS ET CODES UTILES</h2>
+      <p class="small">Partagez pour aider vos amis. 🌟</p>
+
+      <div class="code-block">
+        <h3>MTN</h3>
+        <ul>
+          <li>Service client : 8787</li>
+          <li>Voir son numéro : <code>*135*8#</code></li>
+          <li>Solde : <code>*155#</code></li>
+          <li>MTN Wanda : <code>*123*11#</code></li>
+          <li>Bip Me : <code>*166*Numéro#</code></li>
+          <li>Forfait Internet : <code>*157#</code></li>
+          <li>Solde Internet : <code>*157*99#</code></li>
+          <li>Forfait WhatsApp : <code>*701#</code></li>
+          <li>MTN Mobile Money : <code>*126#</code></li>
+          <li>Centre messagerie : +237 6 79 00 00 02</li>
+          <li>APN : <strong>mtnwap / internet</strong></li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+        <h3>ORANGE</h3>
+        <ul>
+          <li>Service client : 950</li>
+          <li>Voir son numéro : <code>#99#</code></li>
+          <li>Solde : <code>#123#</code></li>
+          <li>Call Me Back : <code>#146*Numéro#</code></li>
+          <li>Forfait Internet : <code>#145#</code></li>
+          <li>Messagerie vocale : 999</li>
+          <li>Orange Money : <code>#150#</code></li>
+          <li>Centre messagerie : +237 99 00 92 9</li>
+          <li>APN : <strong>orangecmgprs</strong></li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+        <h3>NEXTTEL</h3>
+        <ul>
+          <li>Service client : 8123</li>
+          <li>Voir son numéro : <code>*600#</code></li>
+          <li>Solde principal : <code>*801#</code></li>
+          <li>Transfert crédit (iShare) : <code>*869*Code*Numéro*Montant#</code></li>
+          <li>APN : <strong>n-internet / n-connect</strong></li>
+          <li>Centre messagerie : +237 6 60 00 13 00</li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+        <h3>CAMTEL</h3>
+        <ul>
+          <li>Service client : 825</li>
+          <li>Solde : <code>*825*1#</code></li>
+          <li>Transfert crédit : <code>*126*Montant*Numéro*Code#</code></li>
+          <li>APN : <strong>CAMTEL-CTPHONE</strong></li>
+          <li>Phone number : <code>#777</code></li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+        <h3>Numéros d'urgence & contacts</h3>
+        <ul>
+          <li>Police secours : 17 (ou 117 sur mobile)</li>
+          <li>Gendarmerie : 13 (ou 113)</li>
+          <li>Pompiers : 18 (ou 118)</li>
+          <li>SAMU / Urgences hospitalières : 19 (ou 119)</li>
+          <li>Ambassade de France (Yaoundé) : 222 22 79 08 / 222 22 79 50</li>
+          <li>Aéroport Yaoundé-Nsimalen : 222 23 36 02</li>
+          <li>Aéroport Douala : 333 42 35 26</li>
+        </ul>
+      </div>
+
+      <h3>🔗 Plateformes officielles STIVO REBIRTH TECH</h3>
+      <ul class="links">
+        <li>WhatsApp Channel : <a href="https://whatsapp.com/channel/0029Vb6nKuV8vd1M1iBlWe2l" target="_blank" rel="noopener">Join Now</a></li>
+        <li>WhatsApp Group : <a href="https://chat.whatsapp.com/KbqKtlVkNfv8ktkc8QxFYt?mode=wwt" target="_blank" rel="noopener">Click to Join</a></li>
+        <li>Telegram Channel : <a href="https://t.me/teamhackerstivo" target="_blank" rel="noopener">Team Hacker STIVO</a></li>
+        <li>Giveaway Channel : <a href="https://t.me/techgiveawaystv" target="_blank" rel="noopener">@techgiveawaystv</a></li>
+        <li>Telegram Group : <a href="https://t.me/+LvATiymApxJmNjk0" target="_blank" rel="noopener">Rejoins ici</a></li>
+        <li>YouTube : <a href="https://youtube.com/@techstivo2?si=_lZRdHXLr3OImW-w" target="_blank" rel="noopener">@techstivo2</a></li>
+        <li>Contact Telegram : <a href="https://t.me/STIVODEVX" target="_blank" rel="noopener">@STIVODEVX</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2025 STIVO REBIRTH TECH — Tous droits réservés.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

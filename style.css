@@ -1,0 +1,108 @@
+:root{
+  --bg:#000;
+  --muted:#999;
+  --glass: rgba(18,18,24,0.65);
+  --accent:#6c63ff; /* violet technologique */
+  --accent-opaque: rgba(108,99,255,0.18);
+}
+
+/* base */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+
+/* animated background */
+.bg-animation{position:fixed;inset:0;z-index:0;opacity:0.24;pointer-events:none}
+.line{position:absolute;width:2px;height:100%;background:linear-gradient(180deg,transparent,var(--accent),transparent);animation:moveLine 9s linear infinite}
+@keyframes moveLine{0%{transform:translateX(-120vw) rotate(45deg)}100%{transform:translateX(120vw) rotate(45deg)}}
+.dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--accent);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px) translateX(16px)}}
+
+/* header */
+.site-header{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.03);background:transparent}
+.logo{font-weight:800;letter-spacing:1px;color:var(--accent);font-size:20px;text-shadow:0 0 8px rgba(108,99,255,0.18)}
+/* glow animation for title */
+@keyframes glow {
+  0% { text-shadow: 0 0 4px rgba(108,99,255,0.12); }
+  50% { text-shadow: 0 0 18px rgba(108,99,255,0.28); }
+  100% { text-shadow: 0 0 4px rgba(108,99,255,0.12); }
+}
+#logo { animation: glow 3s ease-in-out infinite; }
+
+/* hamburger */
+.menu-btn{background:transparent;border:0;cursor:pointer;display:inline-flex;flex-direction:column;gap:5px;padding:6px}
+.menu-btn span{display:block;width:26px;height:3px;background:#fff;border-radius:3px;transition:transform .25s}
+
+/* menu overlay (hidden by default) */
+.menu-overlay{position:fixed;top:0;right:-100%;width:300px;height:100vh;background:var(--glass);backdrop-filter:blur(8px);z-index:30;transition:right .28s;padding:80px 24px 24px;border-left:1px solid rgba(255,255,255,0.03)}
+.menu-overlay.active{right:0}
+.menu-close{position:absolute;top:18px;right:18px;font-size:26px;color:#fff;border:0;background:none;cursor:pointer}
+.menu-overlay a{display:block;color:#fff;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.02);transition:all .18s}
+.menu-overlay a:hover{color:var(--accent);padding-left:8px}
+
+/* container + card */
+.container{position:relative;max-width:820px;margin:50px auto;padding:20px;z-index:10}
+.card{background: linear-gradient(180deg, rgba(12,12,14,0.85), rgba(16,16,20,0.75));backdrop-filter: blur(6px);border-radius:14px;padding:28px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+.modal{text-align:center}
+.profile-circle{width:120px;height:120px;border-radius:50%;border:3px solid var(--accent);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;background:#0b0b0b;box-shadow:0 0 32px var(--accent-opaque)}
+.initials{font-weight:800;font-size:36px;color:var(--accent)}
+h1{font-size:26px;margin-bottom:8px;letter-spacing:2px}
+.subtitle{color:var(--muted);margin-bottom:18px}
+
+/* action buttons */
+.buttons{display:flex;flex-direction:column;gap:12px;align-items:center}
+.action-btn{width:100%;max-width:560px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:12px;background:#0f0f12;border:1px solid rgba(255,255,255,0.03);color:#fff;text-decoration:none;font-weight:700;transition:all .18s}
+.action-btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+.action-btn.completed{background:#15122b;border-color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+
+/* progress */
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-top:16px;justify-content:center}
+.progress-bar{width:60%;height:8px;background:#101010;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.02)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#bda7ff);width:0%;transition:width .35s}
+.progress-text{font-size:14px;color:var(--muted)}
+
+/* warning & reveal */
+.warning{margin-top:12px;color:#ffb86b;background:transparent}
+.download-btn{margin-top:16px;padding:12px 20px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--accent),#bda7ff);color:#031120;font-weight:800;cursor:not-allowed;opacity:.98}
+.download-btn.enabled{cursor:pointer;box-shadow:0 8px 30px rgba(108,99,255,0.12);transform:none}
+
+/* modal popup styles (info / contact) */
+.modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:60;padding:20px}
+.modal-backdrop.active{display:flex}
+.modal-card{width:100%;max-width:520px;background:linear-gradient(180deg,#0e0e12,#14131a);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);position:relative;box-shadow:0 12px 40px rgba(0,0,0,0.7)}
+.modal-close{position:absolute;top:12px;right:12px;font-size:22px;color:#fff;border:0;background:none;cursor:pointer}
+
+/* codes section */
+.codes h2{text-align:left;margin-bottom:8px}
+.codes .small{color:var(--muted);margin-bottom:12px}
+.code-block{background:#080809;padding:12px;border-radius:10px;margin:12px 0;border:1px solid rgba(255,255,255,0.02)}
+.code-block h3{color:var(--accent);margin-bottom:8px}
+.code-block ul{list-style:disc;padding-left:18px;color:#ddd}
+.code-block li{margin:6px 0}
+.code-block code{background:#05110a;padding:2px 6px;border-radius:6px;color:#d8cfff}
+
+/* links list */
+.links{margin-top:10px}
+.links li{margin:6px 0}
+.links a{color:var(--accent);text-decoration:underline}
+
+/* footer */
+.site-footer{text-align:center;padding:20px;color:#777;font-size:13px;opacity:.9}
+
+/* responsive */
+@media (max-width:720px){
+  .container{margin:30px 14px}
+  .action-btn{font-size:14px;padding:12px}
+  .progress-bar{width:70%}
+  .menu-overlay{width:100%;right:-100%}
+  .menu-overlay.active{right:0}
+  .modal-card{padding:16px}
+}
